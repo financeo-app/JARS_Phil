@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JARS Philanthropy: community aid from JARS Accounting Services</title>
+<meta name="description" content="JARS Philanthropy runs 14 community programs for families, children and elders in need, funded by JARS Accounting Services.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JARS Philanthropy: community aid from JARS Accounting Services">
+<meta property="og:description" content="14 community programs for families, children and elders in need.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/imagotipo-jars.png" type="image/png">
+<meta name="theme-color" content="#ffffff">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #faf5ee; --p-ink: #14213a; --p-muted: #5c6472;
+  --p-accent: #0b3a66; --p-accent-ink: #ffffff; --p-action: #0b3a66; --p-action-ink: #ffffff;
+  --p-inv-bg: #14213a; --p-inv-surface: #212e46; --p-inv-ink: #ffffff; --p-inv-muted: #9da3b0;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #14213a; --p-inv-action: #ffffff; --p-inv-action-ink: #14213a;
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-text: "Libre Franklin", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.026em;
+  --jars-gold: #e3a62e; --jars-fuchsia: #ec3480;
+}
+/* page CSS: only what the kit lacks */
+[data-lang-content] { display: contents; }
+[hidden] { display: none !important; }
+.lang-toggle { display: inline-flex; align-items: center; gap: .4em; font: inherit; }
+.program-grid .card { display: flex; flex-direction: column; gap: var(--s-4); }
+.program-grid .frame { aspect-ratio: 4/3; border-radius: var(--r-md); overflow: hidden; }
+.frame--fill { min-height: 280px; }
+@media (min-width: 1024px) {
+  #mission > .wrap > .grid { height: 100%; }
+  #donate > .wrap > .grid--middle { height: 100%; align-items: stretch; }
+  #donate .donate-mark { min-height: 100%; }
+  #funding > .wrap > .grid--top { height: 100%; align-items: stretch; }
+}
+.fund-rows { display: grid; gap: 0; }
+.fund-rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: .2em; }
+.donate-box { padding-block: var(--s-6); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5); max-width: 100%; border-top: 1px solid var(--line); }
+.donate-box .email { font-family: var(--font-display); font-size: 1.4rem; color: var(--p-accent); min-width: 0; overflow-wrap: anywhere; }
+.donate-mark { display: flex; align-items: center; justify-content: center; padding: var(--s-6); height: 100%; min-height: 320px; background: var(--p-bg); border-radius: var(--r-lg); }
+.donate-mark img { width: min(78%, 320px); height: auto; }
+.tag-row { display: flex; flex-wrap: wrap; gap: var(--s-6); margin-top: var(--s-6); }
+.tag-row span { display: flex; align-items: center; gap: .5em; font-size: var(--t-small); color: var(--muted); }
+.tag-row b { color: var(--p-ink); font-weight: 500; }
+/* the phone screen shows the three flagship cards of row one; "See all 14 programs" takes the rest
+   (a page's own phone-only hiding, as system.css's own comment allows: section.desk-only { display: none }) */
+@media (max-width: 639px) { #programs-more > .grid { display: none; } }
+@media (min-width: 1024px) { #programs-more { align-self: end; } }
+@media (max-width: 639px) { .donate-box { flex-direction: column; align-items: flex-start; } .donate-mark { min-height: 200px; padding: var(--s-5); } .donate-mark img { width: min(55%, 180px); } }
+@media (max-width: 429px) { .nav__logo-text { display: none; } }
+/* hero photo carousel: 5 .hero__bg layers crossfade in the same absolute box layout.css gives each one */
+.hero-carousel__slide { opacity: 0; transition: opacity 1.1s ease; }
+.hero-carousel__slide.is-active { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .hero-carousel__slide { transition: none; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top" data-lang="en">Skip to content</a>
+    <a class="skip-link" href="#top" data-lang="es" hidden>Saltar al contenido</a>
+    <a class="nav__logo" href="#top"><img src="assets/img/imagotipo-jars.png" alt="JARS Philanthropy" style="height:2.1em;width:auto"> <span class="nav__logo-text">JARS Philanthropy</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#programs"><span data-lang="en">Programs</span><span data-lang="es" hidden>Programas</span> <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label"><span data-lang="en">For children</span><span data-lang="es" hidden>Para la niñez</span></p>
+              <a href="#programs"><span data-lang="en">Christmas, by name</span><span data-lang="es" hidden>Navidad con nombre propio</span><span><span data-lang="en">One gift, one name, one person</span><span data-lang="es" hidden>Un regalo, un nombre, una persona</span></span></a>
+              <a href="#programs"><span data-lang="en">Back to school, with dignity</span><span data-lang="es" hidden>Regreso a clases con dignidad</span><span><span data-lang="en">Backpacks children choose themselves</span><span data-lang="es" hidden>Mochilas que los niños eligen</span></span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label"><span data-lang="en">For families</span><span data-lang="es" hidden>Para familias</span></p>
+              <a href="#programs"><span data-lang="en">New mom kits</span><span data-lang="es" hidden>Kits para nuevas mamás</span><span><span data-lang="en">Diapers, clothes, hygiene items</span><span data-lang="es" hidden>Pañales, ropa, higiene</span></span></a>
+              <a href="#programs"><span data-lang="en">Room makeovers</span><span data-lang="es" hidden>Transformar una habitación</span><span><span data-lang="en">A full room, rebuilt from nothing</span><span data-lang="es" hidden>Una habitación reconstruida</span></span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="programs.html">
+              <div class="panel"><img class="frame__img" src="img/placeholders/rescue.jpg" alt=""></div>
+              <span class="t-card"><span data-lang="en">All 14 programs</span><span data-lang="es" hidden>Los 14 programas</span></span>
+              <span class="t-small muted"><span data-lang="en">Every way we help, in one place</span><span data-lang="es" hidden>Toda nuestra ayuda, en un solo lugar</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#mission"><span data-lang="en">Mission</span><span data-lang="es" hidden>Misión</span></a></div>
+      <div class="nav__item"><a class="nav__link" href="#funding"><span data-lang="en">How it's funded</span><span data-lang="es" hidden>Cómo financiamos</span></a></div>
+    </nav>
+    <div class="nav__actions">
+      <button class="nav__link lang-toggle" id="lang-toggle" type="button" aria-pressed="false">
+        <span data-lang-label>ES</span>
+      </button>
+      <a class="btn btn--primary" href="#donate"><span data-lang="en">Donate now</span><span data-lang="es" hidden>Donar ahora</span></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO: photo-led, the words in a solid box of the page's own colours (data-calm="left"), so the
+       one primary button keeps the page's one look (layout.css: "the page's own button pair, never a
+       third style"). -->
+  <section class="hero hero--photo" data-calm="left" data-enter aria-labelledby="hero-h">
+    <img class="hero__bg hero-carousel__slide is-active" src="img/real/hero-housing.jpg" alt="" aria-hidden="true" fetchpriority="high">
+    <img class="hero__bg hero-carousel__slide" src="img/real/hero-entrepreneurs.jpg" alt="" aria-hidden="true" loading="lazy">
+    <img class="hero__bg hero-carousel__slide" src="img/real/hero-animals.jpg" alt="" aria-hidden="true" loading="lazy">
+    <img class="hero__bg hero-carousel__slide" src="img/real/hero-christmas.jpg" alt="" aria-hidden="true" loading="lazy">
+    <img class="hero__bg hero-carousel__slide" src="img/real/hero-children.jpg" alt="" aria-hidden="true" loading="lazy">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <p class="hero-notice"><span data-lang="en">14 community programs running in 2026</span><span data-lang="es" hidden>14 programas comunitarios activos en 2026</span></p>
+        <h1 id="hero-h"><span data-lang="en">Community aid from JARS Accounting Services</span><span data-lang="es" hidden>Ayuda comunitaria de JARS Accounting Services</span></h1>
+        <p class="hero__lead"><span data-lang="en">We turn part of our company's growth into direct help for families, children and elders in need, one home and one child at a time.</span><span data-lang="es" hidden>Convertimos parte del crecimiento de nuestra empresa en ayuda directa para familias, niños y adultos mayores en necesidad, un hogar y un niño a la vez.</span></p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#donate"><span data-lang="en">Donate now</span><span data-lang="es" hidden>Donar ahora</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#programs"><span data-lang="en">See our programs</span><span data-lang="es" hidden>Conoce nuestros programas</span></a>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- MISSION & VISION: photo + text split; picture-develops moment on the standalone photograph. -->
+  <section class="section" id="mission" aria-labelledby="mission-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-6 stack-6">
+          <div class="section-head">
+            <h2 id="mission-h"><span data-lang="en">Why JARS Philanthropy exists <span class="muted">and where it's going</span></span><span data-lang="es" hidden>Por qué existe JARS Philanthropy <span class="muted">y hacia dónde va</span></span></h2>
+          </div>
+          <div class="stack-5">
+            <div>
+              <p class="t-label"><span data-lang="en">Our mission</span><span data-lang="es" hidden>Nuestra misión</span></p>
+              <p><span data-lang="en">JARS Philanthropy turns our company's success into concrete support for people, families and communities going through hard times: hope, opportunity and dignity, delivered directly.</span><span data-lang="es" hidden>JARS Philanthropy convierte el éxito de nuestra empresa en apoyo concreto para personas, familias y comunidades que atraviesan momentos difíciles: esperanza, oportunidades y dignidad, entregadas directamente.</span></p>
+            </div>
+            <div>
+              <p class="t-label"><span data-lang="en">Our vision</span><span data-lang="es" hidden>Nuestra visión</span></p>
+              <p><span data-lang="en">As JARS grows, so does our reach. Every new year adds programs, cities and people helped.</span><span data-lang="es" hidden>Mientras JARS crece, también crece nuestro alcance. Cada año suma programas, ciudades y personas ayudadas.</span></p>
+            </div>
+          </div>
+          <div class="tag-row">
+            <span><b><span data-lang="en">Support</span><span data-lang="es" hidden>Apoyamos</span></b></span>
+            <span><b><span data-lang="en">Inspire</span><span data-lang="es" hidden>Inspiramos</span></b></span>
+            <span><b><span data-lang="en">Educate</span><span data-lang="es" hidden>Educamos</span></b></span>
+            <span><b><span data-lang="en">Transform</span><span data-lang="es" hidden>Transformamos</span></b></span>
+          </div>
+        </div>
+        <figure class="frame frame--photo frame--fill span-6 start-7" data-moment="picture-develops" data-moment-opts='{"cell": 5}'>
+          <img class="frame__img" src="img/real/volunteers-plants.jpg" alt="Volunteers planting at a community garden" loading="lazy" data-source="stand-in" data-subject="volunteers planting">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS: 6 flagship, grid of cards, link to the other 8 -->
+  <section class="section g2" id="programs" aria-labelledby="programs-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="programs-h"><span data-lang="en">Six programs this year. <span class="muted">Fourteen in all.</span></span><span data-lang="es" hidden>Seis programas este año. <span class="muted">Catorce en total.</span></span></h2>
+        </div>
+        <div class="grid program-grid">
+          <article class="card span-4">
+            <div class="frame frame--photo"><img class="frame__img" src="img/placeholders/christmas.jpg" alt="" loading="lazy"></div>
+            <h3><span data-lang="en">Christmas, by name</span><span data-lang="es" hidden>Navidad con nombre propio</span></h3>
+            <p><span data-lang="en">Every employee receives one person's name and prepares that gift themselves.</span><span data-lang="es" hidden>Cada colaborador recibe el nombre de una persona y prepara su regalo personalmente.</span></p>
+          </article>
+          <article class="card span-4">
+            <div class="frame frame--photo"><img class="frame__img" src="img/placeholders/momkits.jpg" alt="" loading="lazy"></div>
+            <h3><span data-lang="en">New mom kits</span><span data-lang="es" hidden>Kits para nuevas mamás</span></h3>
+            <p><span data-lang="en">Diapers, clothes and hygiene items for mothers and babies in vulnerable situations.</span><span data-lang="es" hidden>Pañales, ropa y artículos de higiene para madres y bebés en situación vulnerable.</span></p>
+          </article>
+          <article class="card span-4">
+            <div class="frame frame--photo"><img class="frame__img" src="img/placeholders/school.jpg" alt="" loading="lazy"></div>
+            <h3><span data-lang="en">Back to school, with dignity</span><span data-lang="es" hidden>Regreso a clases con dignidad</span></h3>
+            <p><span data-lang="en">Backpacks and school supplies, chosen by each child at an in-person event.</span><span data-lang="es" hidden>Mochilas y útiles escolares, elegidos por cada niño en un evento presencial.</span></p>
+          </article>
+        </div>
+      </div>
+      <div class="group" id="programs-more">
+        <div class="grid program-grid">
+          <article class="card span-4">
+            <div class="frame frame--photo"><img class="frame__img" src="img/placeholders/room.jpg" alt="" loading="lazy"></div>
+            <h3><span data-lang="en">Room makeovers</span><span data-lang="es" hidden>Transformar una habitación</span></h3>
+            <p><span data-lang="en">Paint, beds, mattresses and furniture: a full room rebuilt from nothing.</span><span data-lang="es" hidden>Pintura, camas, colchones y muebles: una habitación reconstruida por completo.</span></p>
+          </article>
+          <article class="card span-4">
+            <div class="frame frame--photo"><img class="frame__img" src="img/placeholders/jobstart.jpg" alt="" loading="lazy"></div>
+            <h3><span data-lang="en">A day to start over</span><span data-lang="es" hidden>Un día para volver a empezar</span></h3>
+            <p><span data-lang="en">Resumes, professional photos, interview clothes and basic job-search coaching.</span><span data-lang="es" hidden>CV, foto profesional, ropa para entrevistas y educación básica para la búsqueda de empleo.</span></p>
+          </article>
+          <article class="card span-4">
+            <div class="frame frame--photo"><img class="frame__img" src="img/real/volunteers-dog-treat.jpg" alt="Volunteers training a shelter dog" loading="lazy" data-source="stand-in" data-subject="volunteers with a shelter dog"></div>
+            <h3><span data-lang="en">Rescue Day</span><span data-lang="es" hidden>Rescue Day</span></h3>
+            <p><span data-lang="en">A day at a small shelter: cleaning, bathing, walking and feeding the dogs.</span><span data-lang="es" hidden>Un día en un refugio pequeño: limpiar, bañar, pasear y alimentar a los perros.</span></p>
+          </article>
+        </div>
+        <p style="margin-top:var(--s-6)"><a class="link" href="programs.html"><span data-lang="en">See all 14 programs</span><span data-lang="es" hidden>Ver los 14 programas</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT'S FUNDED -->
+  <section class="section" id="funding" aria-labelledby="funding-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="funding-h"><span data-lang="en">Five sources fund every program</span><span data-lang="es" hidden>Cinco fuentes financian cada programa</span></h2>
+      </div>
+      <div class="grid grid--top">
+        <ul class="rows fund-rows span-6">
+          <li><span class="rows__name"><span data-lang="en">Donations</span><span data-lang="es" hidden>Donaciones</span><small><span data-lang="en">Voluntary gifts from employees, clients, friends and the community.</span><span data-lang="es" hidden>Aportes voluntarios de colaboradores, clientes, amigos y la comunidad.</span></small></span></li>
+          <li><span class="rows__name"><span data-lang="en">A share of our services</span><span data-lang="es" hidden>Porcentaje de servicios</span><small><span data-lang="en">A percentage of every JARS Accounting engagement funds these programs.</span><span data-lang="es" hidden>Un porcentaje de cada servicio de JARS Accounting financia estos programas.</span></small></span></li>
+          <li><span class="rows__name"><span data-lang="en">Purpose merchandise</span><span data-lang="es" hidden>Merchandising con propósito</span><small><span data-lang="en">T-shirts and products; all proceeds go to our causes.</span><span data-lang="es" hidden>Camisetas y productos; todo lo recaudado se invierte en nuestras causas.</span></small></span></li>
+          <li><span class="rows__name"><span data-lang="en">Events</span><span data-lang="es" hidden>Eventos</span><small><span data-lang="en">Raffles and fundraising activities through the year.</span><span data-lang="es" hidden>Rifas y actividades solidarias durante el año.</span></small></span></li>
+          <li><span class="rows__name"><span data-lang="en">Partnerships</span><span data-lang="es" hidden>Alianzas</span><small><span data-lang="en">Allied organizations that share our mission and multiply our reach.</span><span data-lang="es" hidden>Organizaciones aliadas que comparten nuestra misión y multiplican el impacto.</span></small></span></li>
+        </ul>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" src="img/real/thankyou.jpg" alt="" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DONATE -->
+  <section class="section ground-surface" id="donate" aria-labelledby="donate-h">
+    <div class="wrap">
+      <div class="grid grid--middle">
+        <div class="span-6 stack-6">
+          <div class="section-head">
+            <h2 id="donate-h"><span data-lang="en">Your gift, sent directly through Zelle</span><span data-lang="es" hidden>Tu donación, enviada directamente por Zelle</span></h2>
+            <p><span data-lang="en">Every donation funds one of the 14 programs above.</span><span data-lang="es" hidden>Cada donación financia uno de los 14 programas de arriba.</span></p>
+          </div>
+          <div class="donate-box">
+            <span class="email" id="zelle-email">jarsphilanthropy@gmail.com</span>
+            <button class="btn btn--secondary" type="button" id="copy-email">
+              <span data-lang="en">Copy Zelle email</span><span data-lang="es" hidden>Copiar correo Zelle</span>
+            </button>
+          </div>
+          <dl class="hero__facts">
+            <div><dt><span data-lang="en">Method</span><span data-lang="es" hidden>Método</span></dt><dd>Zelle</dd></div>
+            <div><dt><span data-lang="en">Processing fee</span><span data-lang="es" hidden>Comisión</span></dt><dd><span data-lang="en">$0, Zelle charges none</span><span data-lang="es" hidden>$0, Zelle no cobra comisión</span></dd></div>
+            <div><dt><span data-lang="en">Where it goes</span><span data-lang="es" hidden>A dónde va</span></dt><dd><span data-lang="en">One of 14 programs</span><span data-lang="es" hidden>Uno de 14 programas</span></dd></div>
+          </dl>
+        </div>
+        <div class="span-6 start-7 donate-mark" aria-hidden="true">
+          <img src="assets/img/imagotipo-jars.png" alt="" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h" class="mo-wh__text" data-moment-src="close-h"><span data-lang="en">The more we <strong>grow</strong>, the more we <strong>give</strong>.</span><span data-lang="es" hidden>Mientras más <strong>crecemos</strong>, más <strong>damos</strong>.</span></h2>
+          <p class="t-lead"><span data-lang="en">Together, we change more lives.</span><span data-lang="es" hidden>Juntos, cambiamos más vidas.</span></p>
+        </div>
+        <a class="btn btn--primary" href="#donate"><span data-lang="en">Donate now</span><span data-lang="es" hidden>Donar ahora</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media"><img src="img/real/volunteer-dog-back.jpg" alt="A volunteer with a rescued dog resting on his shoulder" loading="lazy" data-source="stand-in" data-subject="a volunteer with a rescued dog"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img src="assets/img/imagotipo-jars.png" alt="" style="height:1.8em;width:auto"> JARS Philanthropy</a>
+          <p class="footer__lede"><span data-lang="en">A community initiative of JARS Accounting Services.</span><span data-lang="es" hidden>Una iniciativa comunitaria de JARS Accounting Services.</span></p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h3><span data-lang="en">Explore</span><span data-lang="es" hidden>Explorar</span></h3><ul>
+          <li><a href="#mission"><span data-lang="en">Mission</span><span data-lang="es" hidden>Misión</span></a></li>
+          <li><a href="#programs"><span data-lang="en">Programs</span><span data-lang="es" hidden>Programas</span></a></li>
+          <li><a href="#funding"><span data-lang="en">How it's funded</span><span data-lang="es" hidden>Cómo financiamos</span></a></li>
+        </ul></div>
+        <div class="span-3 footer__col"><h3><span data-lang="en">Give</span><span data-lang="es" hidden>Donar</span></h3><ul>
+          <li><a href="#donate"><span data-lang="en">Donate</span><span data-lang="es" hidden>Donar</span></a></li>
+          <li><a href="programs.html"><span data-lang="en">All 14 programs</span><span data-lang="es" hidden>Los 14 programas</span></a></li>
+        </ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 JARS Philanthropy &nbsp; · &nbsp; <a href="https://jarsaccounting.com" class="link"><span data-lang="en">An initiative of JARS Accounting Services</span><span data-lang="es" hidden>Una iniciativa de JARS Accounting Services</span></a></span>
+        <a class="credits" href="https://www.pexels.com" target="_blank" rel="noopener"><span data-lang="en">Photographs via Pexels</span><span data-lang="es" hidden>Fotografías vía Pexels</span></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/moments/moments.js"></script>
+<script type="module">
+  // Language toggle (EN default, ES on request). Not part of the kit: a small page script.
+  const btn = document.getElementById('lang-toggle');
+  const label = btn.querySelector('[data-lang-label]');
+  function apply(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-lang]').forEach(el => { el.hidden = el.getAttribute('data-lang') !== lang; });
+    label.textContent = lang === 'en' ? 'ES' : 'EN';
+    btn.setAttribute('aria-pressed', String(lang === 'es'));
+    try { localStorage.setItem('jars-lang', lang); } catch (e) {}
+  }
+  let saved = 'en';
+  try { saved = localStorage.getItem('jars-lang') || 'en'; } catch (e) {}
+  apply(saved);
+  btn.addEventListener('click', () => apply(document.documentElement.lang === 'en' ? 'es' : 'en'));
+
+  // Copy Zelle email to clipboard.
+  const copyBtn = document.getElementById('copy-email');
+  const emailText = document.getElementById('zelle-email').textContent.trim();
+  copyBtn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(emailText); } catch (e) {}
+  });
+
+  // Hero photo carousel: crossfade through the slides; holds on the first photo if the visitor
+  // prefers reduced motion (motion.md: a moment that "stands" instead of animating).
+  const slides = document.querySelectorAll('.hero-carousel__slide');
+  if (slides.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let i = 0;
+    setInterval(() => {
+      slides[i].classList.remove('is-active');
+      i = (i + 1) % slides.length;
+      slides[i].classList.add('is-active');
+    }, 5000);
+  }
+</script>
+</body>
+</html>
