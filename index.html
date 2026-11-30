@@ -66,6 +66,18 @@
 .hero-carousel__slide { opacity: 0; transition: opacity 1.1s ease; }
 .hero-carousel__slide.is-active { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .hero-carousel__slide { transition: none; } }
+/* close--photo footer: on a wide-but-short desktop window, the fixed one-screen height left no room
+   for the headline + button + the photo's minimum height, so the photo spilled onto the links below.
+   The kit already lets this footer grow past one screen from 640-1279px; this carries that same fix
+   above 1280px instead of hard-clipping it to exactly 100vh. */
+@media (min-width: 1280px) {
+  footer.closing:has(> .wrap > .closing__cta > .close__media) {
+    height: auto;
+    min-height: calc(var(--h, 1) * 100vh);
+    min-height: calc(var(--h, 1) * 100svh);
+  }
+  footer.closing:has(> .wrap > .closing__cta > .close__media) > .wrap { height: auto; }
+}
 </style>
 </head>
 <body>
