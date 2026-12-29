@@ -45,6 +45,12 @@
 .lightbox__close { top: var(--s-5); right: var(--s-5); }
 .lightbox__prev { left: var(--s-5); top: 50%; transform: translateY(-50%); }
 .lightbox__next { right: var(--s-5); top: 50%; transform: translateY(-50%); }
+/* the kit forces every section to a fixed multiple of one screen's height (100vh) on desktop, which
+   made sense for the other pages' fixed content but not for a photo gallery whose length varies (6
+   photos today, 20 now, more later): past 1280px the gallery section was clipped to exactly 900-1000px
+   while the photo grid kept painting past it uncontained, so it visually spilled into the footer below.
+   Letting this section grow with its own content fixes that for any number of photos. */
+@media (min-width: 1280px) { #gallery { height: auto; } }
 </style>
 </head>
 <body>
